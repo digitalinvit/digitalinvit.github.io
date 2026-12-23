@@ -2018,7 +2018,6 @@ button {
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#collection">Collection</a>
         <a href="#process">How It Works</a>
-        <a href="#packages">Packages</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -2045,7 +2044,6 @@ button {
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <a href="#collection" class="drawer-link">Collection (<span data-template-count>95</span>)</a>
     <a href="#process" class="drawer-link">How It Works</a>
-    <a href="#packages" class="drawer-link">Packages</a>
     <a href="#faq" class="drawer-link">FAQ</a>
     <a href="#contact" class="drawer-link">Contact</a>
     <a
@@ -2199,19 +2197,6 @@ button {
       </div>
     </section>
 
-    <!-- Packages Section -->
-    <section class="packages-section" id="packages">
-      <div class="container">
-        <div class="section-header-center">
-          <div class="eyebrow">Transparent Packages</div>
-          <h2 class="section-heading">Choose the Right Celebration Suite</h2>
-          <p class="section-sub">Clear starting packages tailored for quick single-event cards, animated WhatsApp videos, and full royal multi-function weddings.</p>
-        </div>
-        <div class="packages-grid" id="packagesGrid"></div>
-        <div class="addons-bar" id="addonsBar"></div>
-      </div>
-    </section>
-
     <!-- Contact & Custom Order Builder -->
     <section class="contact-section" id="contact">
       <div class="container contact-grid">
@@ -2289,11 +2274,11 @@ button {
               </select>
             </div>
             <div class="form-field full">
-              <label for="inqPackage">Preferred Package</label>
+              <label for="inqPackage">Invitation Format</label>
               <select id="inqPackage">
-                <option value="Signature Video Invite (₹1,199)">Signature Video Invite (₹1,199) — Most Popular</option>
-                <option value="Essential E-Card (₹499)">Essential E-Card (₹499)</option>
-                <option value="Royal Rajwadi Suite (₹2,499)">Royal Rajwadi Suite (₹2,499)</option>
+                <option value="Animated Video Invite">Animated Video Invite</option>
+                <option value="Digital Card / PDF">Digital Card / PDF</option>
+                <option value="Video Invite + Matching PDF">Video Invite + Matching PDF</option>
                 <option value="Not sure yet — suggest best option">Not sure yet — suggest best option</option>
               </select>
             </div>
@@ -2349,7 +2334,6 @@ button {
           <ul class="footer-links">
             <li><a href="#collection">All <span data-template-count>95</span> Designs</a></li>
             <li><a href="#process">4-Step Process</a></li>
-            <li><a href="#packages">Packages &amp; Add-ons</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
@@ -3912,43 +3896,6 @@ window.PORTFOLIO_DATA = {
       );
     });
 
-    const packagesGrid = $("#packagesGrid");
-    packages.forEach((pkg) => {
-      packagesGrid.appendChild(
-        el("article", { className: `pkg-card${pkg.featured ? " featured" : ""}` }, [
-          el("span", { className: "pkg-badge", text: pkg.badge }),
-          el("h3", { className: "pkg-name", text: pkg.name }),
-          el("div", { className: "pkg-price", text: pkg.price }),
-          el("div", { className: "pkg-note", text: pkg.priceNote }),
-          el("p", { className: "pkg-desc", text: pkg.description }),
-          el(
-            "ul",
-            { className: "pkg-features" },
-            pkg.features.map((f) => el("li", { html: `${ICON_CHECK}<span>${f}</span>` }))
-          ),
-          el("a", {
-            className: `btn ${pkg.featured ? "btn-primary" : "btn-outline"}`,
-            href: buildWaUrl(pkg.whatsappText),
-            target: "_blank",
-            rel: "noopener noreferrer",
-            text: pkg.cta
-          })
-        ])
-      );
-    });
-
-    const addonsBar = $("#addonsBar");
-    addonsBar.appendChild(el("div", { className: "addons-title", text: "Optional Add-ons" }));
-    addonsBar.appendChild(
-      el(
-        "div",
-        { className: "addons-list" },
-        addons.map((a) =>
-          el("span", { className: "addon-chip" }, [a.label, " ", el("strong", { text: a.price })])
-        )
-      )
-    );
-
     const langChips = $("#langChips");
     brand.languages.forEach((lang) => {
       langChips.appendChild(el("span", { className: "lang-chip", text: lang }));
@@ -3988,7 +3935,7 @@ window.PORTFOLIO_DATA = {
         `• Occasion: ${occasion}`,
         date ? `• Event Date: ${date}` : null,
         `• Language: ${language}`,
-        `• Package: ${pkg}`,
+        `• Format: ${pkg}`,
         notes ? `• Notes: ${notes}` : null,
         ``,
         `Please share sample options and the next steps.`

@@ -480,43 +480,6 @@
       );
     });
 
-    const packagesGrid = $("#packagesGrid");
-    packages.forEach((pkg) => {
-      packagesGrid.appendChild(
-        el("article", { className: `pkg-card${pkg.featured ? " featured" : ""}` }, [
-          el("span", { className: "pkg-badge", text: pkg.badge }),
-          el("h3", { className: "pkg-name", text: pkg.name }),
-          el("div", { className: "pkg-price", text: pkg.price }),
-          el("div", { className: "pkg-note", text: pkg.priceNote }),
-          el("p", { className: "pkg-desc", text: pkg.description }),
-          el(
-            "ul",
-            { className: "pkg-features" },
-            pkg.features.map((f) => el("li", { html: `${ICON_CHECK}<span>${f}</span>` }))
-          ),
-          el("a", {
-            className: `btn ${pkg.featured ? "btn-primary" : "btn-outline"}`,
-            href: buildWaUrl(pkg.whatsappText),
-            target: "_blank",
-            rel: "noopener noreferrer",
-            text: pkg.cta
-          })
-        ])
-      );
-    });
-
-    const addonsBar = $("#addonsBar");
-    addonsBar.appendChild(el("div", { className: "addons-title", text: "Optional Add-ons" }));
-    addonsBar.appendChild(
-      el(
-        "div",
-        { className: "addons-list" },
-        addons.map((a) =>
-          el("span", { className: "addon-chip" }, [a.label, " ", el("strong", { text: a.price })])
-        )
-      )
-    );
-
     const langChips = $("#langChips");
     brand.languages.forEach((lang) => {
       langChips.appendChild(el("span", { className: "lang-chip", text: lang }));
@@ -556,7 +519,7 @@
         `• Occasion: ${occasion}`,
         date ? `• Event Date: ${date}` : null,
         `• Language: ${language}`,
-        `• Package: ${pkg}`,
+        `• Format: ${pkg}`,
         notes ? `• Notes: ${notes}` : null,
         ``,
         `Please share sample options and the next steps.`

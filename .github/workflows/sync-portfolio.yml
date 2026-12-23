@@ -2,8 +2,8 @@ name: Sync CraftyArt Designs to Portfolio
 
 on:
   schedule:
-    # Runs automatically twice daily: 9:00 AM IST (03:30 UTC) & 9:00 PM IST (15:30 UTC)
-    - cron: "30 3,15 * * *"
+    # Runs automatically every hour so new CraftyArt designs sync quickly
+    - cron: "0 * * * *"
   workflow_dispatch: # Allows 1-click manual sync anytime from GitHub Actions tab
 
 permissions:
