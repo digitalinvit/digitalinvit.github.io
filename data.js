@@ -129,6 +129,18 @@ window.PORTFOLIO_DATA = {
   /* TEMPLATES_START */
   templates: [
     {
+      "id": "jh-096",
+      "title": "Wedding Invitation Video for a Royal Udaipur Wedding",
+      "thumb": "https://cdn.craftyartapp.com/uploadedFiles/thumb_file/a7814ae2278d1c9e067887ee0326fc75c7f6ee0f1797589302.webp",
+      "category": "royal-wedding",
+      "format": "video",
+      "featured": true,
+      "tags": [
+        "Royal",
+        "Video"
+      ]
+    },
+    {
       "id": "171717",
       "title": "Gujarati Baby Shower Invitation Video with Radha Krishna",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/c5637bb8670a949466088337300298a3d40fdac51797489916.webp",
