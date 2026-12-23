@@ -133,13 +133,20 @@ async function scrapeCraftyArtTemplates() {
 
   try {
     const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
-    console.log(`Opening ${SOURCE_URL} ...`);
-    await page.goto(SOURCE_URL, { waitUntil: "networkidle", timeout: 60000 });
+    const bustUrl = `${SOURCE_URL}${SOURCE_URL.includes("?") ? "&" : "?"}_sync=${Date.now()}`;
+    console.log(`Opening ${bustUrl} ...`);
+    try {
+      await page.goto(bustUrl, { waitUntil: "domcontentloaded", timeout: 45000 });
+    } catch (firstErr) {
+      console.warn(`First load slow (${firstErr.message}), retrying once...`);
+      await page.goto(SOURCE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
+    }
 
     // Wait for real template thumbnails to appear
     await page.waitForSelector('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]', {
-      timeout: 30000
+      timeout: 45000
     });
+    await page.waitForTimeout(2500);
 
     // Scroll repeatedly so lazy-loaded cards / pagination render completely
     let stableRounds = 0;
