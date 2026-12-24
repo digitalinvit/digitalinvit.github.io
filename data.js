@@ -129,32 +129,6 @@ window.PORTFOLIO_DATA = {
   /* TEMPLATES_START */
   templates: [
     {
-      "id": "jh-096",
-      "title": "Wedding Invitation Video for a Royal Udaipur Wedding",
-      "thumb": "https://cdn.craftyartapp.com/uploadedFiles/thumb_file/a7814ae2278d1c9e067887ee0326fc75c7f6ee0f1797589302.webp",
-      "category": "royal-wedding",
-      "format": "video",
-      "featured": true,
-      "tags": [
-        "Royal",
-        "Video"
-      ]
-    },
-    {
-      "id": "171717",
-      "title": "Gujarati Baby Shower Invitation Video with Radha Krishna",
-      "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/c5637bb8670a949466088337300298a3d40fdac51797489916.webp",
-      "category": "divine-theme",
-      "format": "video",
-      "featured": true,
-      "tags": [
-        "Gujarati",
-        "Baby Shower",
-        "Krishna",
-        "Radha Krishna"
-      ]
-    },
-    {
       "id": "74652014",
       "title": "Rajasthani Wedding Invitation Video Udaipur Palace Style",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/981b7ef1709258d187c1f54b799f941e90b80c951763715227.webp",
@@ -223,7 +197,7 @@ window.PORTFOLIO_DATA = {
       "title": "Baby Shower Invitation For WhatsApp With Loved Ones",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/5b7ad710d8d827249a7583d0e79c0d9196f0db1f1746440868.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Baby Shower",
@@ -324,7 +298,7 @@ window.PORTFOLIO_DATA = {
       "title": "Gujarati Wedding Invitation Card With Swaminarayan Theme",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/36471697e825ddd3d08a1e4f963b388e76dedaef1767345937.webp",
       "category": "divine-theme",
-      "format": "card",
+      "format": "video",
       "featured": true,
       "tags": [
         "Swaminarayan",
@@ -388,7 +362,7 @@ window.PORTFOLIO_DATA = {
       "title": "Baby Shower Wishes in Gujarati for Seemant Sanskar",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/311e8b5a2afc7f18bc68d6d6413cebcf4fc6cf3e1749643188.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Gujarati",
@@ -401,7 +375,7 @@ window.PORTFOLIO_DATA = {
       "title": "Krishna Baby Cultural Simant Invitation Card Design",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/63786972c9a05b5fa83f0f9c41795ebd58d5b86d1748605283.jpg",
       "category": "divine-theme",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Krishna",
@@ -427,7 +401,7 @@ window.PORTFOLIO_DATA = {
       "title": "Traditional Simant Sanskar Invitation Card Gujarati Design",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/1d34c512b982dfae1dea8d88304f60f2ba41f8871746696680.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Traditional",
@@ -440,7 +414,7 @@ window.PORTFOLIO_DATA = {
       "title": "Simant Sanskar Invitation Templates For Religious Ceremony",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/bf7c775fb05d3aaf5902e0e5ec4b0b429f9aa3c81742549931.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Simant Sanskar",
@@ -452,7 +426,7 @@ window.PORTFOLIO_DATA = {
       "title": "Simant Sanskar Amantran In Gujarati Template",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/5c38bbce31422687eaa79b09d399ee680234a5571746268005.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Amantran",
@@ -524,7 +498,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-029",
-      "title": "Pregnancy Announcement Video Online Baby Shoes",
+      "title": "Pregnancy Announcement Video Free Online Baby Shoes",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/9605fc6b8827b36dba2a8cdf6a91a5d77b9437fe1749558025.jpg",
       "category": "simant-baby-shower",
       "format": "video",
@@ -589,7 +563,7 @@ window.PORTFOLIO_DATA = {
       "title": "Traditional Floral Gujarati Wedding Invitation Wording",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/3d600d27255d31458f7d986a94e83ae9187360ba1757329608.jpg",
       "category": "gujarati-wedding",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Gujarati",
@@ -637,7 +611,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-038",
-      "title": "Wedding Invitation Card with Divine Radha Krishna Artwork",
+      "title": "Wedding invitation card with Divine Radha Krishna Artwork",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/c523938704f333474c96b7cc0b052ee7821fc1d01768909105.webp",
       "category": "divine-theme",
       "format": "card",
@@ -705,7 +679,7 @@ window.PORTFOLIO_DATA = {
       "title": "Peacock Design Gujarati Simant Invitation Card Template",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/441c2d7ed2fc46c4344fc01b28b225faafb6dd531748694141.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Peacock",
@@ -715,10 +689,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-044",
-      "title": "Simant Sanskar Invitation Card Design For Memorable Ceremony",
+      "title": "Simat Sanskar Invitation Card Design For Memorable Ceremony",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/8d7381851d69ae68b7486b54de0adc1d393551f51742551545.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Simant Sanskar",
@@ -730,7 +704,7 @@ window.PORTFOLIO_DATA = {
       "title": "Traditional Simant Sanskar Invitation Cards For Family Event",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/385cb5137528c061666e49ecb1c7805189ffedd31741668035.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Traditional",
@@ -742,7 +716,7 @@ window.PORTFOLIO_DATA = {
       "title": "Laddu Gopal Theme Simant Sanskar Ceremony Invitation",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/8b82e543cee95b5dd30933c3059875aae59d342d1741342487.jpg",
       "category": "divine-theme",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Laddu Gopal",
@@ -833,7 +807,7 @@ window.PORTFOLIO_DATA = {
       "title": "Amazing Sunflower Baby Shower Invitation Template",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/0bcff7dcf63e47523b543fb2085ddda340c1cdbd1750851697.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Sunflower",
@@ -919,7 +893,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-060",
-      "title": "Gujarati Wedding Invitation Video with Royal Mandap Theme",
+      "title": "gujarati wedding invitation video with royal mandap theme",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/a6721ef316e27e73f1e1e48e017bb6f8819611ab1763459131.webp",
       "category": "gujarati-wedding",
       "format": "video",
@@ -1017,7 +991,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-068",
-      "title": "New Caricature Baby Shower Invitation Card",
+      "title": "Download New Caricature Baby Shower Invitation Card",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/42a4c3b5281fc2bbc67bb196d5f682e1e8512bdd1721886694.jpg",
       "category": "caricature",
       "format": "card",
@@ -1033,7 +1007,7 @@ window.PORTFOLIO_DATA = {
       "title": "Simant Sanskar Invitation Card In Gujarati For Ceremony",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/f2e8d096bad706b7db49d85b2b25aba8748b980f1741667819.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Gujarati",
@@ -1067,7 +1041,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-072",
-      "title": "3D Krishna Theme Baby Shower Invitation Video",
+      "title": "Download 3D Krishna Theme Baby Shower Invitation Video Ideas",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/1cdcf7257fa4d6e55b122807ca4fdb85a6a2b8e71779953769.webp",
       "category": "divine-theme",
       "format": "video",
@@ -1204,7 +1178,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-083",
-      "title": "Gujarati Wedding Invitation Video in Royal Gujarati Style",
+      "title": "gujarati wedding invitation video in royal Gujarati style",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/e6b76c208c54772a92117cf32f07e2b3f37fed321763529153.webp",
       "category": "gujarati-wedding",
       "format": "video",
@@ -1229,7 +1203,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-085",
-      "title": "Premium Wedding Invitation Video Invite",
+      "title": "wedding invitation video premium wedding Invitation",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/3adc5c621c2a254cc4b030d076075ca8ebcb43261766057070.webp",
       "category": "royal-wedding",
       "format": "video",
@@ -1241,7 +1215,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-086",
-      "title": "Gujarati Wedding Invitation Video Royal Wedding Theme",
+      "title": "Gujarati Wedding invitation video Royal Wedding Theme",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/410a9920285eb0a22fccf211d28fb06b35d68e981773923399.webp",
       "category": "gujarati-wedding",
       "format": "video",
@@ -1256,7 +1230,7 @@ window.PORTFOLIO_DATA = {
       "title": "Couple Caricature Gujarati Simant Sanskar Invitation Card",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/1f19fbb26380cd67c2ccc7f1fe791c0b5ad03e201742979395.jpg",
       "category": "caricature",
-      "format": "card",
+      "format": "video",
       "featured": true,
       "tags": [
         "Caricature",
@@ -1293,7 +1267,7 @@ window.PORTFOLIO_DATA = {
       "title": "Editable Simant Invitation Card With Couple Portrait",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/8b3fa4b775127782e8cbf9041df7882eccba9de71749035086.jpg",
       "category": "caricature",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Couple Portrait",
@@ -1316,10 +1290,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-092",
-      "title": "Seemant Invitation Card Custom Design",
+      "title": "Create Your Seemant Invitation Card Online Free",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/e1b5ba29babc9f1f95f43e82cc5186607a1d19511729685406.jpg",
       "category": "simant-baby-shower",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Seemant",
@@ -1328,10 +1302,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "jh-093",
-      "title": "Simant Sanskar Invitation Template — Laddu Gopal Theme",
+      "title": "Simant Sanskar Invitation Template-Laddu Gopal Theme",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/1275091fcc8d5e3672df3374783744e023cc13e31741676379.jpg",
       "category": "divine-theme",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Laddu Gopal",
@@ -1343,7 +1317,7 @@ window.PORTFOLIO_DATA = {
       "title": "Baby Krishna Shrimant Sanskar Invitation Template",
       "thumb": "https://media.craftyartapp.com/uploadedFiles/thumb_file/53a1a4351f81003ccf194f1375ccadb8d753e3781746180842.jpg",
       "category": "divine-theme",
-      "format": "card",
+      "format": "video",
       "featured": false,
       "tags": [
         "Baby Krishna",
