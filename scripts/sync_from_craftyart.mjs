@@ -147,83 +147,80 @@ function rebuildStandaloneHtml() {
 
 async function closeAnyModal(page) {
   try {
-    await page.keyboard.press("Escape");
-    await page.waitForTimeout(120);
-    const stillOpen = await page.evaluate(() => {
-      const closeBtn = document.querySelector(
-        '[role="dialog"] button[aria-label*="close" i], .fixed button[aria-label*="close" i], .fixed button.rounded-full'
+    const closed = await page.evaluate(() => {
+      const overlay = [...document.querySelectorAll("div.fixed")].find(
+        (d) => d.className.includes("z-[999]") || (d.querySelector('a[href*="wa.me"]') && d.querySelector("video, img"))
       );
-      if (closeBtn && closeBtn.offsetParent !== null) {
+      if (!overlay) return false;
+      const closeBtn =
+        overlay.querySelector('button[aria-label="Name"]') ||
+        [...overlay.querySelectorAll("button")].find((b) => {
+          const r = b.getBoundingClientRect();
+          return r.width >= 24 && r.width <= 44 && r.height >= 24 && r.height <= 44 && b.textContent.trim() === "" && b.querySelector('svg path[d*="m4 4"]');
+        });
+      if (closeBtn) {
         closeBtn.click();
         return true;
       }
-      // Fallback: find visible close X button inside overlay
-      const overlays = [...document.querySelectorAll("div.fixed")].filter(
-        (el) => el.offsetParent !== null && (el.querySelector("video") || el.querySelector('a[href*="wa.me"]'))
-      );
-      if (overlays.length) {
-        const btns = [...overlays[overlays.length - 1].querySelectorAll("button")];
-        const xBtn = btns.find((b) => {
-          const r = b.getBoundingClientRect();
-          return r.width > 18 && r.width < 56 && r.height > 18 && r.height < 56 && (b.textContent.trim() === "" || b.textContent.trim() === "×" || b.textContent.trim() === "✕");
-        });
-        if (xBtn) {
-          xBtn.click();
-          return true;
-        }
-      }
-      return false;
+      // Fallback: click outer backdrop corner
+      overlay.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: 16, clientY: 16 }));
+      return true;
     });
-    if (stillOpen) await page.waitForTimeout(140);
+    if (closed) {
+      await page.waitForFunction(
+        () => ![...document.querySelectorAll("div.fixed")].some((d) => d.className.includes("z-[999]")),
+        null,
+        { timeout: 2500 }
+      ).catch(() => {});
+    }
+    await page.waitForTimeout(80);
   } catch {
-    // ignore close error
+    // ignore
   }
 }
 
-async function extractModalDetails(page, expectedTitleKey) {
-  // Wait briefly for modal with wa.me link or heading containing "(123456)"
+async function extractModalDetails(page, prevThumbUrl = "") {
   try {
     await page.waitForFunction(
-      () => {
-        const dialogs = [...document.querySelectorAll("div.fixed, [role='dialog']")];
-        return dialogs.some((d) => d.offsetParent !== null && (d.querySelector('a[href*="wa.me"]') || d.querySelector("video[src*='.mp4']")));
-      },
+      () =>
+        [...document.querySelectorAll("div.fixed")].some(
+          (d) =>
+            (d.className.includes("z-[999]") || d.offsetParent !== null) &&
+            d.querySelector('a[href*="wa.me"]')
+        ),
       null,
-      { timeout: 3500 }
+      { timeout: 4000 }
     );
   } catch {
     return null;
   }
 
-  // Wait up to 900ms extra if a <video> exists but src is still populating
-  try {
-    await page.waitForFunction(
-      () => {
-        const modal = [...document.querySelectorAll("div.fixed, [role='dialog']")].find(
-          (d) => d.offsetParent !== null && d.querySelector('a[href*="wa.me"]')
-        );
-        if (!modal) return true;
-        const vid = modal.querySelector("video");
-        return !vid || Boolean(vid.getAttribute("src") || vid.querySelector("source[src]"));
-      },
-      null,
-      { timeout: 1000 }
-    );
-  } catch {
-    // card may simply be static
-  }
+  // Wait briefly if a video element exists and its src is still populating
+  await page.waitForFunction(
+    () => {
+      const overlay = [...document.querySelectorAll("div.fixed")].find(
+        (d) => d.className.includes("z-[999]") && d.querySelector('a[href*="wa.me"]')
+      );
+      if (!overlay) return true;
+      const vid = overlay.querySelector("video");
+      return !vid || Boolean(vid.getAttribute("src") || vid.querySelector("source[src]"));
+    },
+    null,
+    { timeout: 1400 }
+  ).catch(() => {});
 
-  await page.waitForTimeout(160);
+  await page.waitForTimeout(120);
 
   return page.evaluate(() => {
-    const modals = [...document.querySelectorAll("div.fixed, [role='dialog']")].filter(
-      (d) => d.offsetParent !== null && (d.querySelector('a[href*="wa.me"]') || d.querySelector("video"))
+    const modals = [...document.querySelectorAll("div.fixed")].filter(
+      (d) => d.className.includes("z-[999]") || d.querySelector('a[href*="wa.me"]')
     );
     const modal = modals[modals.length - 1];
     if (!modal) return null;
 
     const text = modal.innerText || "";
-    const waLink = modal.querySelector('a[href*="wa.me"]')?.getAttribute("href") || "";
+    const waLinks = [...modal.querySelectorAll('a[href*="wa.me"]')];
+    const waLink = waLinks[waLinks.length - 1]?.getAttribute("href") || "";
     let decodedWa = waLink;
     try {
       decodedWa = decodeURIComponent(waLink);
@@ -231,12 +228,10 @@ async function extractModalDetails(page, expectedTitleKey) {
       // keep raw
     }
 
-    // Real numeric CraftyArt template ID from (#74652014) in WhatsApp link or "(74652014)" in heading
     const waIdMatch = decodedWa.match(/\(#(\d{5,12})\)/);
     const titleIdMatch = text.match(/\((\d{5,12})\)/);
     const realId = waIdMatch ? waIdMatch[1] : (titleIdMatch ? titleIdMatch[1] : null);
 
-    // Real MP4 video URL
     const vidEl = modal.querySelector("video");
     const videoUrl =
       vidEl?.getAttribute("src") ||
@@ -244,7 +239,6 @@ async function extractModalDetails(page, expectedTitleKey) {
       "";
     const cleanVideo = videoUrl && /^https?:\/\/.+\.mp4/i.test(videoUrl) ? videoUrl : null;
 
-    // Gallery slide thumbnails inside modal
     const imgs = [...modal.querySelectorAll("img")]
       .map((im) => im.currentSrc || im.getAttribute("src") || "")
       .filter((src) => /craftyartapp\.com\/uploadedFiles\/thumb_file\//i.test(src));
@@ -269,7 +263,7 @@ async function scrapeCraftyArtTemplates(existingByThumb) {
       await page.goto(SOURCE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
     }
 
-    await page.waitForSelector('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]', {
+    await page.waitForSelector('button[title="Preview design"], img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]', {
       timeout: 45000
     });
     await page.waitForTimeout(2200);
@@ -299,7 +293,8 @@ async function scrapeCraftyArtTemplates(existingByThumb) {
       });
       await page.waitForTimeout(clicked ? 2200 : 1200);
       const count = await page.evaluate(
-        () => document.querySelectorAll('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]').length
+        () => document.querySelectorAll('button[title="Preview design"]').length ||
+              document.querySelectorAll('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]').length
       );
       if (expectedTotal && count >= expectedTotal && !clicked) break;
       if (count === prevCount && !clicked) {
@@ -310,58 +305,54 @@ async function scrapeCraftyArtTemplates(existingByThumb) {
       }
     }
 
-    // Collect every visible card's base info + index of its preview button
-    const cardCount = await page.evaluate(() => {
-      const imgs = [...document.querySelectorAll('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]')];
-      const seen = new Set();
-      let idx = 0;
-      for (const img of imgs) {
-        const src = img.currentSrc || img.getAttribute("src") || "";
-        if (!src || seen.has(src)) continue;
-        seen.add(src);
-        let card = img.closest("article, li, [class*='card'], [class*='template'], [class*='item']");
-        if (!card) card = img.parentElement?.parentElement?.parentElement || img.parentElement;
-        if (card) card.setAttribute("data-sync-idx", String(idx++));
-      }
-      return idx;
-    });
-
+    // Tag each card's Preview button directly (NO substring match on Tailwind `items-center`!)
     const baseItems = await page.evaluate(() => {
+      const previewBtns = [...document.querySelectorAll('button[title="Preview design"]')];
       const seen = new Set();
       const results = [];
-      const imgs = [...document.querySelectorAll('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]')];
-      for (const img of imgs) {
-        const src = img.currentSrc || img.getAttribute("src") || "";
-        if (!src || seen.has(src)) continue;
-        seen.add(src);
-        let card = img.closest("article, li, [class*='card'], [class*='template'], [class*='item']");
-        if (!card) card = img.parentElement?.parentElement?.parentElement || img.parentElement;
 
-        let title = (img.getAttribute("alt") || "").trim();
-        if (!title || title.length < 6) {
-          const heading = card?.querySelector("h1, h2, h3, h4, h5, p, [class*='title']");
-          if (heading?.textContent) title = heading.textContent.trim();
+      const findCardForBtn = (btn) => {
+        let cur = btn.parentElement;
+        while (cur && cur !== document.body) {
+          const hasImg = cur.querySelector('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]');
+          const hasH2 = cur.querySelector("h2, h3");
+          const btnCount = cur.querySelectorAll('button[title="Preview design"]').length;
+          if (hasImg && hasH2 && btnCount === 1) return cur;
+          cur = cur.parentElement;
         }
-        if (!title) continue;
+        return btn.parentElement?.parentElement || btn.parentElement;
+      };
+
+      previewBtns.forEach((btn, idx) => {
+        btn.setAttribute("data-sync-btn", String(idx));
+        const card = findCardForBtn(btn);
+        const img = card?.querySelector('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]');
+        const src = img?.currentSrc || img?.getAttribute("src") || "";
+        if (!src || seen.has(src)) return;
+        seen.add(src);
+
+        const h2 = card?.querySelector("h2, h3");
+        const title = (h2?.textContent || img?.getAttribute("alt") || "").trim();
+        if (!title) return;
 
         const hasVideoUi = Boolean(
-          card?.querySelector("video, [aria-label*='play' i], [aria-label*='video' i], [aria-label*='mute' i], [class*='play' i], [class*='video' i]") ||
+          card?.querySelector('video, button[aria-label*="mute" i], button[title*="mute" i]') ||
           /\bvideo\b/i.test(title)
         );
-        const syncIdx = card?.getAttribute("data-sync-idx");
-        results.push({ syncIdx, title, thumb: src, hasVideoUi });
-      }
+        results.push({ syncBtnIdx: idx, title, thumb: src, hasVideoUi });
+      });
+
       return results;
     });
 
     console.log(`Extracted ${baseItems.length} unique cards from ${SOURCE_URL}`);
 
     // Open preview modal to capture REAL numeric CraftyArt ID + REAL MP4 videoUrl + gallery
-    // Skip modal click only if we already cached realId AND (not video OR already cached videoUrl) and !FORCE_FULL
     let enriched = 0;
     let videoFound = 0;
     let idFound = 0;
-    for (const item of baseItems) {
+    for (let i = 0; i < baseItems.length; i++) {
+      const item = baseItems[i];
       const key = normalizeThumbKey(item.thumb);
       const cached = existingByThumb.get(key);
       const needsId = !cached || !isRealNumericId(cached.id);
@@ -377,24 +368,18 @@ async function scrapeCraftyArtTemplates(existingByThumb) {
         continue;
       }
 
-      if (item.syncIdx === null || item.syncIdx === undefined) continue;
-
       try {
-        const clicked = await page.evaluate((sIdx) => {
-          const card = document.querySelector(`[data-sync-idx="${sIdx}"]`);
-          if (!card) return false;
-          card.scrollIntoView({ block: "center", behavior: "instant" });
-          const btn =
-            card.querySelector('button[title="Preview design"]') ||
-            card.querySelector('button[aria-label*="preview" i]') ||
-            card.querySelector("img");
+        await closeAnyModal(page);
+        const clicked = await page.evaluate((bIdx) => {
+          const btn = document.querySelector(`button[data-sync-btn="${bIdx}"]`);
           if (!btn) return false;
+          btn.scrollIntoView({ block: "center", behavior: "instant" });
           btn.click();
           return true;
-        }, item.syncIdx);
+        }, item.syncBtnIdx);
 
         if (clicked) {
-          const details = await extractModalDetails(page, normalizeText(item.title));
+          const details = await extractModalDetails(page, item.thumb);
           if (details) {
             item.realId = details.realId || (cached && isRealNumericId(cached.id) ? cached.id : null);
             item.videoUrl = details.videoUrl || (cached?.videoUrl || null);
@@ -402,6 +387,9 @@ async function scrapeCraftyArtTemplates(existingByThumb) {
             enriched++;
             if (item.videoUrl) videoFound++;
             if (isRealNumericId(item.realId)) idFound++;
+            if (enriched <= 3 || enriched % 20 === 0) {
+              console.log(`  [${enriched}] #${item.realId || "?"} | ${item.videoUrl ? "MP4" : "CARD"} | ${item.title.slice(0, 48)}`);
+            }
           }
           await closeAnyModal(page);
         }
