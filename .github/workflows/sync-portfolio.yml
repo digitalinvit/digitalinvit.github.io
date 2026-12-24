@@ -29,10 +29,10 @@ jobs:
 
       - name: Commit & push if new designs were added
         run: |
-          if [ -n "$(git status --porcelain data.js jh-digital-invitation-standalone.html)" ]; then
+          if [ -n "$(git status --porcelain data.js krishnadigitalinvitation/data.js jh-digital-invitation-standalone.html)" ]; then
             git config user.name "JH Portfolio Sync Bot"
             git config user.email "actions@github.com"
-            git add data.js jh-digital-invitation-standalone.html
+            git add data.js krishnadigitalinvitation/data.js jh-digital-invitation-standalone.html
             git commit -m "chore: auto-sync new designs from CraftyArt"
             git push
           else

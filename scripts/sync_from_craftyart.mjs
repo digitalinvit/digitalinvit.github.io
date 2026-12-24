@@ -7,6 +7,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SOURCE_URL = process.env.CRAFTYART_URL || "https://jhdigitalinvitation.online/";
 const DATA_PATH = path.join(ROOT, "data.js");
+const SECONDARY_DATA_PATHS = [
+  path.join(ROOT, "krishnadigitalinvitation", "data.js")
+];
 const INDEX_PATH = path.join(ROOT, "index.html");
 const CSS_PATH = path.join(ROOT, "styles.css");
 const APP_PATH = path.join(ROOT, "app.js");
@@ -297,6 +300,23 @@ async function main() {
   // Place brand-new designs at the front so visitors see latest work first
   const merged = [...newlyAdded, ...existing];
   writeTemplatesIntoData(raw, startIdx, endIdx, merged);
+  // Keep secondary brand portfolio data files automatically in sync with identical templates!
+  for (const secPath of SECONDARY_DATA_PATHS) {
+    if (fs.existsSync(secPath)) {
+      const secRaw = fs.readFileSync(secPath, "utf8");
+      const sIdx = secRaw.indexOf(START_MARKER);
+      const eIdx = secRaw.indexOf(END_MARKER);
+      if (sIdx !== -1 && eIdx > sIdx) {
+        const formatted = JSON.stringify(merged, null, 2)
+          .split("\n")
+          .map((line) => `  ${line}`)
+          .join("\n");
+        const replacement = `${START_MARKER}\n  templates: ${formatted.trimStart()}\n  `;
+        fs.writeFileSync(secPath, secRaw.slice(0, sIdx) + replacement + secRaw.slice(eIdx), "utf8");
+        console.log(`Synced templates to ${path.relative(ROOT, secPath)}`);
+      }
+    }
+  }
   rebuildStandaloneHtml();
 
   console.log(`Updated data.js: ${existing.length} -> ${merged.length} templates.`);
