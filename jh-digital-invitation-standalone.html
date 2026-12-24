@@ -1985,6 +1985,190 @@ button {
   }
 }
 
+/* ==========================================================================
+   Wedding Websites Section (JH Digital Invitation)
+   ========================================================================== */
+.websites-section {
+  padding: 84px 0 92px;
+  background:
+    radial-gradient(640px 380px at 14% 20%, rgba(230, 166, 44, 0.08), transparent 65%),
+    radial-gradient(560px 360px at 88% 82%, rgba(13, 148, 136, 0.08), transparent 65%),
+    var(--bg-soft);
+  border-top: 1px solid var(--border);
+}
+
+.ww-features-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: -18px auto 34px;
+  max-width: 900px;
+}
+
+.ww-feature-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.ww-feature-chip svg {
+  width: 14px;
+  height: 14px;
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.websites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ww-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s ease;
+}
+
+.ww-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-teal);
+}
+
+.ww-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--bg);
+  overflow: hidden;
+  display: block;
+}
+
+.ww-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s var(--ease);
+}
+
+.ww-card:hover .ww-media img {
+  transform: scale(1.045);
+}
+
+.ww-card:hover .tpl-hover-overlay {
+  opacity: 1;
+}
+
+.ww-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(11, 79, 74, 0.9);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.ww-id-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 254, 252, 0.94);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.ww-body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.ww-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+
+.ww-actions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.ww-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.ww-demo-btn:hover {
+  border-color: var(--teal);
+  color: var(--teal-deep);
+  background: var(--surface-tint);
+}
+
+.ww-demo-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 1020px) {
+  .websites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .websites-section {
+    padding: 60px 0 68px;
+  }
+  .websites-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
 </style>
   <script type="application/ld+json">
   {
@@ -2017,6 +2201,7 @@ button {
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#collection">Collection</a>
+        <a href="#wedding-websites">Wedding Websites</a>
         <a href="#process">How It Works</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
@@ -2043,6 +2228,7 @@ button {
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <a href="#collection" class="drawer-link">Collection (<span data-template-count>95</span>)</a>
+    <a href="#wedding-websites" class="drawer-link">Wedding Websites (<span data-website-count>45</span>)</a>
     <a href="#process" class="drawer-link">How It Works</a>
     <a href="#faq" class="drawer-link">FAQ</a>
     <a href="#contact" class="drawer-link">Contact</a>
@@ -2185,6 +2371,44 @@ button {
       </div>
     </section>
 
+    <!-- Wedding Websites Section -->
+    <section class="websites-section" id="wedding-websites">
+      <div class="container">
+        <div class="section-header-center">
+          <div class="eyebrow">Interactive Wedding Websites</div>
+          <h2 class="section-heading">Explore <span data-website-count>45</span> Wedding Website Designs</h2>
+          <p class="section-sub">Share one elegant link with live countdown timer, event schedule, photo gallery, Google Maps venue pin &amp; guest RSVP — custom-made for your celebration.</p>
+        </div>
+
+        <div class="ww-features-strip" id="websiteFeatures"></div>
+
+        <div class="collection-controls">
+          <div class="category-tabs" id="websiteTabs" role="tablist" aria-label="Wedding website categories"></div>
+
+          <div class="toolbar-row">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <label for="websiteSearch" class="sr-only">Search wedding websites</label>
+              <input
+                type="search"
+                id="websiteSearch"
+                class="search-input"
+                placeholder="Search websites: Palace, Krishna, Floral..."
+              />
+              <button type="button" id="websiteSearchClear" class="search-clear" aria-label="Clear wedding website search">×</button>
+            </div>
+            <div class="toolbar-right">
+              <div class="results-meta" id="websiteMeta">Showing 9 of 45 websites</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="websites-grid" id="websitesGrid" aria-live="polite"></div>
+
+        <div class="load-more-wrap" id="websiteLoadMore"></div>
+      </div>
+    </section>
+
     <!-- Process Section -->
     <section class="process-section" id="process">
       <div class="container">
@@ -2279,6 +2503,7 @@ button {
                 <option value="Animated Video Invite">Animated Video Invite</option>
                 <option value="Digital Card / PDF">Digital Card / PDF</option>
                 <option value="Video Invite + Matching PDF">Video Invite + Matching PDF</option>
+                <option value="Interactive Wedding Website">Interactive Wedding Website</option>
                 <option value="Not sure yet — suggest best option">Not sure yet — suggest best option</option>
               </select>
             </div>
@@ -2333,6 +2558,7 @@ button {
           <h4>Explore</h4>
           <ul class="footer-links">
             <li><a href="#collection">All <span data-template-count>95</span> Designs</a></li>
+            <li><a href="#wedding-websites"><span data-website-count>45</span> Wedding Websites</a></li>
             <li><a href="#process">4-Step Process</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
@@ -5041,6 +5267,597 @@ window.PORTFOLIO_DATA = {
   initModal();
   initInquiryForm();
   applyFilters();
+})();
+
+</script>
+  <script>
+window.WEDDING_WEBSITES_DATA = {
+  features: [
+    "Countdown Timer",
+    "Events Schedule",
+    "Photo Gallery",
+    "Google Maps Venue",
+    "Guest RSVP",
+    "WhatsApp Sharing",
+    "Custom Domain Option",
+    "Gift Registry"
+  ],
+  websites: [
+    {
+      id: "46",
+      title: "Wedding Invitation Website with Royal Wedding Design",
+      thumb: "https://media.craftyart.cloud/thumbnail/1797596904111-360194058-46.webp",
+      demoUrl: "https://craftyart.cloud/view/crt46",
+      category: "royal",
+      featured: true
+    },
+    {
+      id: "44",
+      title: "Hindu Wedding Website Invitation with Radha Krishna Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1797596421027-440283725-44.webp",
+      demoUrl: "https://craftyart.cloud/view/crt44",
+      category: "divine",
+      featured: true
+    },
+    {
+      id: "45",
+      title: "Wedding Website Invitation with Royal Temple Designs",
+      thumb: "https://media.craftyart.cloud/thumbnail/1797596670823-315912533-45.webp",
+      demoUrl: "https://craftyart.cloud/view/crt45",
+      category: "divine",
+      featured: true
+    },
+    {
+      id: "43",
+      title: "Wedding Website Invitation with Beautiful Royal Designs",
+      thumb: "https://media.craftyart.cloud/thumbnail/1796814631341-426085226-43.webp",
+      demoUrl: "https://craftyart.cloud/view/crt43",
+      category: "royal",
+      featured: true
+    },
+    {
+      id: "42",
+      title: "Indian Wedding Website with Elegant Traditional Designs",
+      thumb: "https://media.craftyart.cloud/thumbnail/1796814581946-465852356-42.webp",
+      demoUrl: "https://craftyart.cloud/view/crt42",
+      category: "divine",
+      featured: false
+    },
+    {
+      id: "40",
+      title: "Royal Wedding Website with a Beautiful Palace Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1796207553755-933681687-40.webp",
+      demoUrl: "https://craftyart.cloud/view/crt40",
+      category: "royal",
+      featured: true
+    },
+    {
+      id: "41",
+      title: "Wedding Website Invitation with Elegant Floral Design",
+      thumb: "https://media.craftyart.cloud/thumbnail/1796106826400-967066792-41.webp",
+      demoUrl: "https://craftyart.cloud/view/crt41",
+      category: "floral",
+      featured: false
+    },
+    {
+      id: "39",
+      title: "Wedding Website Design with Royal Gold Floral Wedding Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1796107127131-806756481-39.webp",
+      demoUrl: "https://craftyart.cloud/view/crt39",
+      category: "floral",
+      featured: true
+    },
+    {
+      id: "38",
+      title: "Wedding Website with Romantic Envelope and Palace Art Design",
+      thumb: "https://media.craftyart.cloud/thumbnail/1796014503086-994172307-38.webp",
+      demoUrl: "https://craftyart.cloud/view/crt38",
+      category: "royal",
+      featured: false
+    },
+    {
+      id: "37",
+      title: "Royal Purple Fantasy Indian Wedding Invitation Website",
+      thumb: "https://media.craftyart.cloud/thumbnail/1793442285499-336615530-37.webp",
+      demoUrl: "https://craftyart.cloud/view/crt37",
+      category: "modern",
+      featured: false
+    },
+    {
+      id: "36",
+      title: "Wedding Announcement Websites with a Magical Night Sky",
+      thumb: "https://media.craftyart.cloud/thumbnail/1793442189292-703192899-36.webp",
+      demoUrl: "https://craftyart.cloud/view/crt36",
+      category: "modern",
+      featured: true
+    },
+    {
+      id: "35",
+      title: "Luxury Burgundy Theme Wedding Invitation Website Online",
+      thumb: "https://media.craftyart.cloud/thumbnail/1793276463538-613416610-35.webp",
+      demoUrl: "https://craftyart.cloud/view/crt35",
+      category: "royal",
+      featured: false
+    },
+    {
+      id: "34",
+      title: "Rajasthani Palace Wedding Website With Pichwai Artwork",
+      thumb: "https://media.craftyart.cloud/thumbnail/1792227003287-800116181-34.webp",
+      demoUrl: "https://craftyart.cloud/view/crt34",
+      category: "divine",
+      featured: true
+    },
+    {
+      id: "33",
+      title: "Wedding Invitation Website With Dreamy Radha Krishna Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1792386524304-802636519-33.webp",
+      demoUrl: "https://craftyart.cloud/view/crt33",
+      category: "divine",
+      featured: false
+    },
+    {
+      id: "32",
+      title: "Wedding Invitation Website With a Heritage Palace Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1792226702336-472063873-32.webp",
+      demoUrl: "https://craftyart.cloud/view/crt32",
+      category: "royal",
+      featured: false
+    },
+    {
+      id: "31",
+      title: "Wedding Invitation Website With a Royal Udaipur Palace Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1792226663180-491180056-31.webp",
+      demoUrl: "https://craftyart.cloud/view/crt31",
+      category: "royal",
+      featured: true
+    },
+    {
+      id: "30",
+      title: "Indian Wedding Website With a Glowing Lantern Wedding Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1791613206602-425747545-30.webp",
+      demoUrl: "https://craftyart.cloud/view/crt30",
+      category: "modern",
+      featured: false
+    },
+    {
+      id: "29",
+      title: "Romantic Wedding Invitation Website for Dreamy Water Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1791613180185-624111676-29.webp",
+      demoUrl: "https://craftyart.cloud/view/crt29",
+      category: "floral",
+      featured: false
+    },
+    {
+      id: "28",
+      title: "Wedding Website Design for a Romantic Castle Wedding Moments",
+      thumb: "https://media.craftyart.cloud/thumbnail/1791346882849-595198213-28.webp",
+      demoUrl: "https://craftyart.cloud/view/crt28",
+      category: "royal",
+      featured: false
+    },
+    {
+      id: "27",
+      title: "Wedding Website for a Burgundy Palace Wedding Celebration",
+      thumb: "https://media.craftyart.cloud/thumbnail/1791348662689-165550142-27.webp",
+      demoUrl: "https://craftyart.cloud/view/crt27",
+      category: "royal",
+      featured: false
+    },
+    {
+      id: "26",
+      title: "Wedding Website Maker Online for Custom Wedding Invitations",
+      thumb: "https://media.craftyart.cloud/thumbnail/1791265292271-842997604-26.webp",
+      demoUrl: "https://craftyart.cloud/view/crt26",
+      category: "modern",
+      featured: false
+    },
+    {
+      id: "25",
+      title: "Wedding Website Design with a South Indian Wedding Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1791265453347-941946997-25.webp",
+      demoUrl: "https://craftyart.cloud/view/crt25",
+      category: "divine",
+      featured: false
+    },
+    {
+      id: "24",
+      title: "Royal Palace Wedding Invitation Website with Floral Elegance",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790943871785-410677636-24.webp",
+      demoUrl: "https://craftyart.cloud/view/crt24",
+      category: "floral",
+      featured: false
+    },
+    {
+      id: "23",
+      title: "Wedding Website for an Elegant Palace Garden Love Story",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790916525472-574091693-23.webp",
+      demoUrl: "https://craftyart.cloud/view/crt23",
+      category: "floral",
+      featured: false
+    },
+    {
+      id: "22",
+      title: "Wedding Invitation Website with Shiva Parvati Wedding Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790767090236-607960446-22.webp",
+      demoUrl: "https://craftyart.cloud/view/crt22",
+      category: "divine",
+      featured: false
+    },
+    {
+      id: "21",
+      title: "Wedding Invitation Website for a Beautiful Lakeside Celebration",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790681189486-734082159-21.webp",
+      demoUrl: "https://craftyart.cloud/view/crt21",
+      category: "floral",
+      featured: false
+    },
+    {
+      id: "20",
+      title: "Wedding Invitation Website with Navy Blue and Gold Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790675443506-404698413-20.webp",
+      demoUrl: "https://craftyart.cloud/view/crt20",
+      category: "modern",
+      featured: false
+    },
+    {
+      id: "19",
+      title: "Wedding Website for Personalized Wedding Memories",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790681157571-512181247-19.webp",
+      demoUrl: "https://craftyart.cloud/view/crt19",
+      category: "modern",
+      featured: false
+    },
+    {
+      id: "18",
+      title: "Wedding Website with Romantic Royal Wedding Design",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790425969408-798278825-18.webp",
+      demoUrl: "https://craftyart.cloud/view/crt18",
+      category: "royal",
+      featured: false
+    },
+    {
+      id: "17",
+      title: "Wedding Invitation Website with Romantic Sunset Themes",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790422888540-110472696-17.webp",
+      demoUrl: "https://craftyart.cloud/view/crt17",
+      category: "floral",
+      featured: false
+    },
+    {
+      id: "16",
+      title: "Wedding Website for Cultural Wedding Events and Memories",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790399388799-805803348-16.webp",
+      demoUrl: "https://craftyart.cloud/view/crt16",
+      category: "divine",
+      featured: false
+    },
+    {
+      id: "15",
+      title: "Wedding Website for Modern Punjabi Wedding Ceremonies",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790399439027-500130236-15.webp",
+      demoUrl: "https://craftyart.cloud/view/crt15",
+      category: "modern",
+      featured: false
+    },
+    {
+      id: "14",
+      title: "Wedding Website with Luxury Night Sky Wedding Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790253073548-435671271-12.webp",
+      demoUrl: "https://craftyart.cloud/view/crt14",
+      category: "modern",
+      featured: false
+    },
+    {
+      id: "13",
+      title: "Wedding Website with Soft Floral Vintage Style",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790253225403-627984696-14.webp",
+      demoUrl: "https://craftyart.cloud/view/crt13",
+      category: "floral",
+      featured: false
+    },
+    {
+      id: "12",
+      title: "Royal Wedding Website for Your Once-in-a-Lifetime Wedding",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790253125228-311393946-13.webp",
+      demoUrl: "https://craftyart.cloud/view/crt12",
+      category: "royal",
+      featured: false
+    },
+    {
+      id: "11",
+      title: "Wedding Website Design for Vintage Indian Wedding Style",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790253053368-726981503-11.webp",
+      demoUrl: "https://craftyart.cloud/view/crt11",
+      category: "divine",
+      featured: false
+    },
+    {
+      id: "9",
+      title: "Wedding Invitation Video to Announce Your Wedding Day",
+      thumb: "https://media.craftyart.cloud/thumbnail/1789821349844-180484254-09.webp",
+      demoUrl: "https://craftyart.cloud/view/crt9",
+      category: "modern",
+      featured: false
+    },
+    {
+      id: "8",
+      title: "Wedding Website Maker for Your Dream Wedding Invitation",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790060582167-199028996-08.webp",
+      demoUrl: "https://craftyart.cloud/view/crt8",
+      category: "modern",
+      featured: false
+    },
+    {
+      id: "7",
+      title: "Wedding Website With a Rich and Elegant Palace Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790060529348-208859595-07.webp",
+      demoUrl: "https://craftyart.cloud/view/crt7",
+      category: "royal",
+      featured: false
+    },
+    {
+      id: "6",
+      title: "Indian Wedding Website Maker for Modern Wedding Invitation",
+      thumb: "https://media.craftyart.cloud/thumbnail/1789821025499-683597908-06.webp",
+      demoUrl: "https://craftyart.cloud/view/crt6",
+      category: "modern",
+      featured: false
+    },
+    {
+      id: "5",
+      title: "Floral Wedding Website to Showcase Your Beautiful Love Story",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790060450276-236674761-05.webp",
+      demoUrl: "https://craftyart.cloud/view/crt5",
+      category: "floral",
+      featured: false
+    },
+    {
+      id: "4",
+      title: "Traditional Wedding Website for Digital Wedding Invitation",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790061536533-311077498-ChatGPTImageSep3202605_42_27PM1.webp",
+      demoUrl: "https://craftyart.cloud/view/crt4",
+      category: "divine",
+      featured: false
+    },
+    {
+      id: "3",
+      title: "Royal Indian Wedding Website for Your Beautiful Love Story",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790060371940-731966189-03.webp",
+      demoUrl: "https://craftyart.cloud/view/crt3",
+      category: "royal",
+      featured: false
+    },
+    {
+      id: "2",
+      title: "Wedding Website with a Beautiful Botanical Wedding Theme",
+      thumb: "https://media.craftyart.cloud/thumbnail/1790059941170-929955378-02.webp",
+      demoUrl: "https://craftyart.cloud/view/crt2",
+      category: "floral",
+      featured: false
+    },
+    {
+      id: "1",
+      title: "Royal Palace Wedding Website For Your Elegant Wedding Invite",
+      thumb: "https://media.craftyart.cloud/thumbnail/1789819798978-132128610-ChatGPTImageSep3202606_06_27PM.webp",
+      demoUrl: "https://craftyart.cloud/view/crt1",
+      category: "royal",
+      featured: false
+    }
+  ]
+};
+
+</script>
+  <script>
+(() => {
+  "use strict";
+
+  const wwData = window.WEDDING_WEBSITES_DATA;
+  const brand = window.PORTFOLIO_DATA?.brand;
+  const grid = document.getElementById("websitesGrid");
+  if (!wwData || !brand || !grid) return;
+
+  const { features, websites } = wwData;
+
+  const CATS = [
+    { id: "all", label: "All Websites" },
+    { id: "royal", label: "Royal & Palace" },
+    { id: "divine", label: "Divine & Traditional" },
+    { id: "floral", label: "Floral & Romantic" },
+    { id: "modern", label: "Modern & Night Sky" }
+  ];
+  const CAT_LABELS = Object.fromEntries(CATS.map((c) => [c.id, c.label]));
+  const PAGE_SIZE = 9;
+
+  const state = {
+    category: "all",
+    query: "",
+    visible: PAGE_SIZE
+  };
+
+  const ICON_WA =
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.19-1.62a11.95 11.95 0 0 0 5.87 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42Z"/></svg>';
+  const ICON_EXT =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+  const ICON_CHECK =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  const waOrderUrl = (site) => {
+    const msg = `Hii,\n\nI am interested in the Wedding Website design: ${site.title} (#${site.id}). Please share customization details and how to proceed.`;
+    return `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  };
+
+  // Sync website count badges
+  document.querySelectorAll("[data-website-count]").forEach((el) => {
+    el.textContent = String(websites.length);
+  });
+
+  // Render feature chips
+  const featWrap = document.getElementById("websiteFeatures");
+  if (featWrap) {
+    featWrap.innerHTML = features
+      .map((f) => `<span class="ww-feature-chip">${ICON_CHECK}<span>${f}</span></span>`)
+      .join("");
+  }
+
+  // Render category tabs
+  const tabsWrap = document.getElementById("websiteTabs");
+  const renderTabs = () => {
+    if (!tabsWrap) return;
+    tabsWrap.innerHTML = "";
+    CATS.forEach((cat) => {
+      const count = cat.id === "all" ? websites.length : websites.filter((w) => w.category === cat.id).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.role = "tab";
+      btn.className = `cat-tab${state.category === cat.id ? " active" : ""}`;
+      btn.setAttribute("aria-selected", String(state.category === cat.id));
+      btn.innerHTML = `${cat.label} <span class="count">${count}</span>`;
+      btn.addEventListener("click", () => {
+        state.category = cat.id;
+        state.visible = PAGE_SIZE;
+        renderTabs();
+        renderGrid();
+      });
+      tabsWrap.appendChild(btn);
+    });
+  };
+
+  // Render grid
+  const metaEl = document.getElementById("websiteMeta");
+  const moreWrap = document.getElementById("websiteLoadMore");
+
+  const getFiltered = () => {
+    const q = state.query.trim().toLowerCase();
+    return websites
+      .filter((w) => {
+        if (state.category !== "all" && w.category !== state.category) return false;
+        if (q && !`${w.title} ${CAT_LABELS[w.category] || ""} #${w.id}`.toLowerCase().includes(q)) return false;
+        return true;
+      })
+      .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+  };
+
+  const renderGrid = () => {
+    const list = getFiltered();
+    const shown = list.slice(0, state.visible);
+
+    if (metaEl) {
+      metaEl.textContent =
+        list.length === 0
+          ? "No matching websites"
+          : `Showing ${shown.length} of ${list.length} website${list.length === 1 ? "" : "s"}`;
+    }
+
+    grid.innerHTML = "";
+    if (moreWrap) moreWrap.innerHTML = "";
+
+    if (list.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.innerHTML = `<h3>No wedding websites matched your search</h3><p>Try searching for 'Palace', 'Radha Krishna', 'Floral', or 'Night Sky'.</p>`;
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.className = "btn btn-primary btn-sm";
+      reset.textContent = "Reset Filters";
+      reset.addEventListener("click", () => {
+        state.category = "all";
+        state.query = "";
+        state.visible = PAGE_SIZE;
+        const inp = document.getElementById("websiteSearch");
+        if (inp) inp.value = "";
+        const clr = document.getElementById("websiteSearchClear");
+        if (clr) clr.classList.remove("show");
+        renderTabs();
+        renderGrid();
+      });
+      empty.appendChild(reset);
+      grid.appendChild(empty);
+      return;
+    }
+
+    shown.forEach((site, idx) => {
+      const card = document.createElement("article");
+      card.className = "ww-card";
+      card.innerHTML = `
+        <a class="ww-media" href="${site.demoUrl}" target="_blank" rel="noopener noreferrer" aria-label="View live demo of ${site.title}">
+          <img src="${site.thumb}" alt="${site.title}" loading="${idx < 6 ? "eager" : "lazy"}" />
+          <span class="ww-badge">Website</span>
+          <span class="ww-id-badge">#${site.id}</span>
+          <div class="tpl-hover-overlay">
+            <span class="tpl-preview-pill">Open Live Demo ↗</span>
+          </div>
+        </a>
+        <div class="ww-body">
+          <h3 class="ww-title">${site.title}</h3>
+          <div class="tpl-meta">
+            <span>${CAT_LABELS[site.category] || "Wedding Website"}</span>
+            ·
+            <span>Interactive Link</span>
+          </div>
+          <div class="ww-actions">
+            <a class="tpl-order-btn" href="${waOrderUrl(site)}" target="_blank" rel="noopener noreferrer">${ICON_WA} Order Now</a>
+            <a class="ww-demo-btn" href="${site.demoUrl}" target="_blank" rel="noopener noreferrer">${ICON_EXT} Live Demo</a>
+          </div>
+        </div>
+      `;
+      const img = card.querySelector("img");
+      img.addEventListener("error", () => {
+        const fb = document.createElement("div");
+        fb.className = "img-fallback";
+        fb.innerHTML = `<strong>${site.title.slice(0, 38)}</strong><span style="font-size:12px;margin-top:6px;opacity:0.75;">Wedding Website</span>`;
+        img.replaceWith(fb);
+      });
+      grid.appendChild(card);
+    });
+
+    if (moreWrap && shown.length < list.length) {
+      const rem = list.length - shown.length;
+      const btnMore = document.createElement("button");
+      btnMore.type = "button";
+      btnMore.className = "btn btn-primary";
+      btnMore.textContent = `Load More Websites (${Math.min(PAGE_SIZE, rem)} of ${rem} left)`;
+      btnMore.addEventListener("click", () => {
+        state.visible += PAGE_SIZE;
+        renderGrid();
+      });
+      moreWrap.appendChild(btnMore);
+
+      if (rem > PAGE_SIZE) {
+        const btnAll = document.createElement("button");
+        btnAll.type = "button";
+        btnAll.className = "btn btn-outline";
+        btnAll.textContent = `Show All ${list.length}`;
+        btnAll.addEventListener("click", () => {
+          state.visible = list.length;
+          renderGrid();
+        });
+        moreWrap.appendChild(btnAll);
+      }
+    }
+  };
+
+  // Search binding
+  const searchInput = document.getElementById("websiteSearch");
+  const searchClear = document.getElementById("websiteSearchClear");
+  if (searchInput && searchClear) {
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value;
+      state.visible = PAGE_SIZE;
+      searchClear.classList.toggle("show", searchInput.value.length > 0);
+      renderGrid();
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      state.query = "";
+      state.visible = PAGE_SIZE;
+      searchClear.classList.remove("show");
+      searchInput.focus();
+      renderGrid();
+    });
+  }
+
+  renderTabs();
+  renderGrid();
 })();
 
 </script>

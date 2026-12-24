@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1798098371" />
+  <link rel="stylesheet" href="styles.css?v=1798120001" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,6 +44,7 @@
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#collection">Collection</a>
+        <a href="#wedding-websites">Wedding Websites</a>
         <a href="#process">How It Works</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
@@ -70,6 +71,7 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <a href="#collection" class="drawer-link">Collection (<span data-template-count>95</span>)</a>
+    <a href="#wedding-websites" class="drawer-link">Wedding Websites (<span data-website-count>45</span>)</a>
     <a href="#process" class="drawer-link">How It Works</a>
     <a href="#faq" class="drawer-link">FAQ</a>
     <a href="#contact" class="drawer-link">Contact</a>
@@ -212,6 +214,44 @@
       </div>
     </section>
 
+    <!-- Wedding Websites Section -->
+    <section class="websites-section" id="wedding-websites">
+      <div class="container">
+        <div class="section-header-center">
+          <div class="eyebrow">Interactive Wedding Websites</div>
+          <h2 class="section-heading">Explore <span data-website-count>45</span> Wedding Website Designs</h2>
+          <p class="section-sub">Share one elegant link with live countdown timer, event schedule, photo gallery, Google Maps venue pin &amp; guest RSVP — custom-made for your celebration.</p>
+        </div>
+
+        <div class="ww-features-strip" id="websiteFeatures"></div>
+
+        <div class="collection-controls">
+          <div class="category-tabs" id="websiteTabs" role="tablist" aria-label="Wedding website categories"></div>
+
+          <div class="toolbar-row">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <label for="websiteSearch" class="sr-only">Search wedding websites</label>
+              <input
+                type="search"
+                id="websiteSearch"
+                class="search-input"
+                placeholder="Search websites: Palace, Krishna, Floral..."
+              />
+              <button type="button" id="websiteSearchClear" class="search-clear" aria-label="Clear wedding website search">×</button>
+            </div>
+            <div class="toolbar-right">
+              <div class="results-meta" id="websiteMeta">Showing 9 of 45 websites</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="websites-grid" id="websitesGrid" aria-live="polite"></div>
+
+        <div class="load-more-wrap" id="websiteLoadMore"></div>
+      </div>
+    </section>
+
     <!-- Process Section -->
     <section class="process-section" id="process">
       <div class="container">
@@ -306,6 +346,7 @@
                 <option value="Animated Video Invite">Animated Video Invite</option>
                 <option value="Digital Card / PDF">Digital Card / PDF</option>
                 <option value="Video Invite + Matching PDF">Video Invite + Matching PDF</option>
+                <option value="Interactive Wedding Website">Interactive Wedding Website</option>
                 <option value="Not sure yet — suggest best option">Not sure yet — suggest best option</option>
               </select>
             </div>
@@ -360,6 +401,7 @@
           <h4>Explore</h4>
           <ul class="footer-links">
             <li><a href="#collection">All <span data-template-count>95</span> Designs</a></li>
+            <li><a href="#wedding-websites"><span data-website-count>45</span> Wedding Websites</a></li>
             <li><a href="#process">4-Step Process</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
@@ -440,5 +482,7 @@
 
   <script src="data.js?v=1798098371"></script>
   <script src="app.js?v=1798098371"></script>
+  <script src="wedding-websites-data.js?v=1"></script>
+  <script src="wedding-websites.js?v=1"></script>
 </body>
 </html>

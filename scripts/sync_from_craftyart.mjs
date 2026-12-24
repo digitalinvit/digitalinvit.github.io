@@ -152,6 +152,16 @@ function rebuildStandaloneHtml() {
   let single = html.replace(/<link rel="stylesheet" href="styles\.css[^"]*" \/>/, () => `<style>\n${css}\n</style>`);
   single = single.replace(/<script src="data\.js[^"]*"><\/script>/, () => `<script>\n${dataJs}\n</script>`);
   single = single.replace(/<script src="app\.js[^"]*"><\/script>/, () => `<script>\n${appJs}\n</script>`);
+  const wwDataPath = path.join(ROOT, "wedding-websites-data.js");
+  const wwAppPath = path.join(ROOT, "wedding-websites.js");
+  if (fs.existsSync(wwDataPath)) {
+    const wwDataJs = fs.readFileSync(wwDataPath, "utf8");
+    single = single.replace(/<script src="wedding-websites-data\.js[^"]*"><\/script>/, () => `<script>\n${wwDataJs}\n</script>`);
+  }
+  if (fs.existsSync(wwAppPath)) {
+    const wwAppJs = fs.readFileSync(wwAppPath, "utf8");
+    single = single.replace(/<script src="wedding-websites\.js[^"]*"><\/script>/, () => `<script>\n${wwAppJs}\n</script>`);
+  }
 
   fs.writeFileSync(STANDALONE_PATH, single, "utf8");
   console.log(`Rebuilt standalone HTML (${Math.round(single.length / 1024)} KB)`);

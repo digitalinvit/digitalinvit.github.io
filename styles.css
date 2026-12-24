@@ -1969,3 +1969,187 @@ button {
     bottom: 84px;
   }
 }
+
+/* ==========================================================================
+   Wedding Websites Section (JH Digital Invitation)
+   ========================================================================== */
+.websites-section {
+  padding: 84px 0 92px;
+  background:
+    radial-gradient(640px 380px at 14% 20%, rgba(230, 166, 44, 0.08), transparent 65%),
+    radial-gradient(560px 360px at 88% 82%, rgba(13, 148, 136, 0.08), transparent 65%),
+    var(--bg-soft);
+  border-top: 1px solid var(--border);
+}
+
+.ww-features-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: -18px auto 34px;
+  max-width: 900px;
+}
+
+.ww-feature-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.ww-feature-chip svg {
+  width: 14px;
+  height: 14px;
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.websites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ww-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s ease;
+}
+
+.ww-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-teal);
+}
+
+.ww-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--bg);
+  overflow: hidden;
+  display: block;
+}
+
+.ww-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s var(--ease);
+}
+
+.ww-card:hover .ww-media img {
+  transform: scale(1.045);
+}
+
+.ww-card:hover .tpl-hover-overlay {
+  opacity: 1;
+}
+
+.ww-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(11, 79, 74, 0.9);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.ww-id-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 254, 252, 0.94);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.ww-body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.ww-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+
+.ww-actions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.ww-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.ww-demo-btn:hover {
+  border-color: var(--teal);
+  color: var(--teal-deep);
+  background: var(--surface-tint);
+}
+
+.ww-demo-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 1020px) {
+  .websites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .websites-section {
+    padding: 60px 0 68px;
+  }
+  .websites-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
