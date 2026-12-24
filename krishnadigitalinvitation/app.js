@@ -53,7 +53,7 @@
 
   const templateWaUrl = (tpl) =>
     buildWaUrl(
-      `Hii,\n\n${tpl.title} theme design. I am interested in this design. Please share the details, pricing, and how to proceed. (#${tpl.id})`
+      `Hii,\n\n${tpl.title} theme design. I am interested in this design. Please share the details, pricing, and how to proceed.${/^\d{5,12}$/.test(String(tpl.id || "")) ? ` (#${tpl.id})` : ""}`
     );
 
   const showToast = (msg) => {
@@ -210,8 +210,8 @@
         })
       ];
 
-      if (tpl.videoUrl) {
-        mediaChildren.push(el("span", { className: "tpl-badge sample", text: "Live Video" }));
+      if (tpl.videoUrl && idx === 0) {
+        mediaChildren.push(el("span", { className: "tpl-badge sample", text: "Playable" }));
       }
 
       mediaChildren.push(
@@ -319,7 +319,14 @@
         poster: tpl.thumb,
         controls: true,
         playsinline: true,
-        preload: "metadata"
+        autoplay: true,
+        muted: true,
+        loop: true,
+        preload: "auto"
+      });
+      video.addEventListener("error", () => {
+        const img = el("img", { src: tpl.thumb, alt: tpl.title });
+        video.replaceWith(img);
       });
       modalStage.appendChild(video);
     } else {
@@ -345,7 +352,7 @@
     modalTitle.textContent = tpl.title;
     modalTags.innerHTML = "";
     (tpl.tags || []).forEach((tag) => modalTags.appendChild(el("span", { className: "modal-tag", text: tag })));
-    modalTags.appendChild(el("span", { className: "modal-tag", text: `ID #${tpl.id}` }));
+    if (/^\d{5,12}$/.test(String(tpl.id || ""))) { modalTags.appendChild(el("span", { className: "modal-tag", text: `ID #${tpl.id}` })); }
 
     modalWaBtn.href = templateWaUrl(tpl);
     modalCopyBtn.onclick = async () => {

@@ -17,6 +17,7 @@ const STANDALONE_PATH = path.join(ROOT, "jh-digital-invitation-standalone.html")
 
 const DRY_RUN = process.argv.includes("--dry-run");
 const REBUILD_ONLY = process.argv.includes("--rebuild-only");
+const FORCE_FULL = process.argv.includes("--full") || process.env.FORCE_FULL_SYNC === "true";
 
 const START_MARKER = "/* TEMPLATES_START */";
 const END_MARKER = "/* TEMPLATES_END */";
@@ -25,6 +26,7 @@ function normalizeText(value = "") {
   return value
     .toLowerCase()
     .replace(/\bweding\b/g, "wedding")
+    .replace(/\(\d{5,12}\)\s*$/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }
@@ -40,6 +42,7 @@ function normalizeThumbKey(url = "") {
 
 function cleanTitle(raw = "") {
   return raw
+    .replace(/\(\d{5,12}\)\s*$/g, "")
     .replace(/\s+/g, " ")
     .replace(/\bweding\b/gi, "Wedding")
     .trim();
@@ -89,6 +92,10 @@ function detectTags(title = "", category = "", format = "card") {
   return [...new Set(tags)].slice(0, 4);
 }
 
+function isRealNumericId(id) {
+  return /^\d{5,12}$/.test(String(id || "").trim());
+}
+
 function loadExistingData() {
   const raw = fs.readFileSync(DATA_PATH, "utf8");
   const startIdx = raw.indexOf(START_MARKER);
@@ -106,14 +113,22 @@ function loadExistingData() {
   return { raw, startIdx, endIdx, templates };
 }
 
-function writeTemplatesIntoData(raw, startIdx, endIdx, templates) {
+function formatTemplatesBlock(templates) {
   const formatted = JSON.stringify(templates, null, 2)
     .split("\n")
     .map((line) => `  ${line}`)
     .join("\n");
-  const replacement = `${START_MARKER}\n  templates: ${formatted.trimStart()}\n  `;
-  const updated = raw.slice(0, startIdx) + replacement + raw.slice(endIdx);
-  fs.writeFileSync(DATA_PATH, updated, "utf8");
+  return `${START_MARKER}\n  templates: ${formatted.trimStart()}\n  `;
+}
+
+function writeTemplatesToFile(filePath, templates) {
+  const raw = fs.readFileSync(filePath, "utf8");
+  const sIdx = raw.indexOf(START_MARKER);
+  const eIdx = raw.indexOf(END_MARKER);
+  if (sIdx === -1 || eIdx <= sIdx) return false;
+  const updated = raw.slice(0, sIdx) + formatTemplatesBlock(templates) + raw.slice(eIdx);
+  fs.writeFileSync(filePath, updated, "utf8");
+  return true;
 }
 
 function rebuildStandaloneHtml() {
@@ -130,7 +145,116 @@ function rebuildStandaloneHtml() {
   console.log(`Rebuilt standalone HTML (${Math.round(single.length / 1024)} KB)`);
 }
 
-async function scrapeCraftyArtTemplates() {
+async function closeAnyModal(page) {
+  try {
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(120);
+    const stillOpen = await page.evaluate(() => {
+      const closeBtn = document.querySelector(
+        '[role="dialog"] button[aria-label*="close" i], .fixed button[aria-label*="close" i], .fixed button.rounded-full'
+      );
+      if (closeBtn && closeBtn.offsetParent !== null) {
+        closeBtn.click();
+        return true;
+      }
+      // Fallback: find visible close X button inside overlay
+      const overlays = [...document.querySelectorAll("div.fixed")].filter(
+        (el) => el.offsetParent !== null && (el.querySelector("video") || el.querySelector('a[href*="wa.me"]'))
+      );
+      if (overlays.length) {
+        const btns = [...overlays[overlays.length - 1].querySelectorAll("button")];
+        const xBtn = btns.find((b) => {
+          const r = b.getBoundingClientRect();
+          return r.width > 18 && r.width < 56 && r.height > 18 && r.height < 56 && (b.textContent.trim() === "" || b.textContent.trim() === "×" || b.textContent.trim() === "✕");
+        });
+        if (xBtn) {
+          xBtn.click();
+          return true;
+        }
+      }
+      return false;
+    });
+    if (stillOpen) await page.waitForTimeout(140);
+  } catch {
+    // ignore close error
+  }
+}
+
+async function extractModalDetails(page, expectedTitleKey) {
+  // Wait briefly for modal with wa.me link or heading containing "(123456)"
+  try {
+    await page.waitForFunction(
+      () => {
+        const dialogs = [...document.querySelectorAll("div.fixed, [role='dialog']")];
+        return dialogs.some((d) => d.offsetParent !== null && (d.querySelector('a[href*="wa.me"]') || d.querySelector("video[src*='.mp4']")));
+      },
+      null,
+      { timeout: 3500 }
+    );
+  } catch {
+    return null;
+  }
+
+  // Wait up to 900ms extra if a <video> exists but src is still populating
+  try {
+    await page.waitForFunction(
+      () => {
+        const modal = [...document.querySelectorAll("div.fixed, [role='dialog']")].find(
+          (d) => d.offsetParent !== null && d.querySelector('a[href*="wa.me"]')
+        );
+        if (!modal) return true;
+        const vid = modal.querySelector("video");
+        return !vid || Boolean(vid.getAttribute("src") || vid.querySelector("source[src]"));
+      },
+      null,
+      { timeout: 1000 }
+    );
+  } catch {
+    // card may simply be static
+  }
+
+  await page.waitForTimeout(160);
+
+  return page.evaluate(() => {
+    const modals = [...document.querySelectorAll("div.fixed, [role='dialog']")].filter(
+      (d) => d.offsetParent !== null && (d.querySelector('a[href*="wa.me"]') || d.querySelector("video"))
+    );
+    const modal = modals[modals.length - 1];
+    if (!modal) return null;
+
+    const text = modal.innerText || "";
+    const waLink = modal.querySelector('a[href*="wa.me"]')?.getAttribute("href") || "";
+    let decodedWa = waLink;
+    try {
+      decodedWa = decodeURIComponent(waLink);
+    } catch {
+      // keep raw
+    }
+
+    // Real numeric CraftyArt template ID from (#74652014) in WhatsApp link or "(74652014)" in heading
+    const waIdMatch = decodedWa.match(/\(#(\d{5,12})\)/);
+    const titleIdMatch = text.match(/\((\d{5,12})\)/);
+    const realId = waIdMatch ? waIdMatch[1] : (titleIdMatch ? titleIdMatch[1] : null);
+
+    // Real MP4 video URL
+    const vidEl = modal.querySelector("video");
+    const videoUrl =
+      vidEl?.getAttribute("src") ||
+      vidEl?.querySelector("source")?.getAttribute("src") ||
+      "";
+    const cleanVideo = videoUrl && /^https?:\/\/.+\.mp4/i.test(videoUrl) ? videoUrl : null;
+
+    // Gallery slide thumbnails inside modal
+    const imgs = [...modal.querySelectorAll("img")]
+      .map((im) => im.currentSrc || im.getAttribute("src") || "")
+      .filter((src) => /craftyartapp\.com\/uploadedFiles\/thumb_file\//i.test(src));
+    const gallery = [...new Set(imgs)];
+
+    return { realId, videoUrl: cleanVideo, gallery };
+  });
+}
+
+async function scrapeCraftyArtTemplates(existingByThumb) {
   const { chromium } = await import("playwright");
   const browser = await chromium.launch({ headless: true });
 
@@ -145,33 +269,40 @@ async function scrapeCraftyArtTemplates() {
       await page.goto(SOURCE_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
     }
 
-    // Wait for real template thumbnails to appear
     await page.waitForSelector('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]', {
       timeout: 45000
     });
-    await page.waitForTimeout(2500);
+    await page.waitForTimeout(2200);
 
-    // Scroll repeatedly so lazy-loaded cards / pagination render completely
+    // Read expected total count text if displayed (e.g., "95 Total Templates")
+    const expectedTotal = await page.evaluate(() => {
+      const m = (document.body.innerText || "").match(/(\d+)\s+Total\s+Templates/i);
+      return m ? Number(m[1]) : 0;
+    });
+    if (expectedTotal) console.log(`CraftyArt reports ${expectedTotal} Total Templates`);
+
+    // Scroll & click LOAD MORE until all templates render
     let stableRounds = 0;
     let prevCount = 0;
-    for (let i = 0; i < 18 && stableRounds < 3; i++) {
-      await page.evaluate(async () => {
+    for (let i = 0; i < 24 && stableRounds < 3; i++) {
+      const clicked = await page.evaluate(() => {
         window.scrollTo(0, document.body.scrollHeight);
-        // Click a visible Load More / Show More button if CraftyArt uses pagination
-        const buttons = [...document.querySelectorAll("button")];
-        const moreBtn = buttons.find((b) =>
-          /load more|show more|view more/i.test(b.textContent || "") &&
-          b.offsetParent !== null &&
-          !b.disabled
+        const btns = [...document.querySelectorAll("button")];
+        const moreBtn = btns.find(
+          (b) => /load more|show more|view more/i.test(b.textContent || "") && b.offsetParent !== null && !b.disabled
         );
-        if (moreBtn) moreBtn.click();
+        if (moreBtn) {
+          moreBtn.click();
+          return true;
+        }
+        return false;
       });
-
-      await page.waitForTimeout(1400);
+      await page.waitForTimeout(clicked ? 2200 : 1200);
       const count = await page.evaluate(
         () => document.querySelectorAll('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]').length
       );
-      if (count === prevCount) {
+      if (expectedTotal && count >= expectedTotal && !clicked) break;
+      if (count === prevCount && !clicked) {
         stableRounds++;
       } else {
         stableRounds = 0;
@@ -179,17 +310,30 @@ async function scrapeCraftyArtTemplates() {
       }
     }
 
-    const items = await page.evaluate(() => {
-      const seen = new Set();
-      const results = [];
+    // Collect every visible card's base info + index of its preview button
+    const cardCount = await page.evaluate(() => {
       const imgs = [...document.querySelectorAll('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]')];
-
+      const seen = new Set();
+      let idx = 0;
       for (const img of imgs) {
         const src = img.currentSrc || img.getAttribute("src") || "";
         if (!src || seen.has(src)) continue;
         seen.add(src);
+        let card = img.closest("article, li, [class*='card'], [class*='template'], [class*='item']");
+        if (!card) card = img.parentElement?.parentElement?.parentElement || img.parentElement;
+        if (card) card.setAttribute("data-sync-idx", String(idx++));
+      }
+      return idx;
+    });
 
-        // Find the closest card container that holds the title / Order Now button
+    const baseItems = await page.evaluate(() => {
+      const seen = new Set();
+      const results = [];
+      const imgs = [...document.querySelectorAll('img[src*="craftyartapp.com/uploadedFiles/thumb_file/"]')];
+      for (const img of imgs) {
+        const src = img.currentSrc || img.getAttribute("src") || "";
+        if (!src || seen.has(src)) continue;
+        seen.add(src);
         let card = img.closest("article, li, [class*='card'], [class*='template'], [class*='item']");
         if (!card) card = img.parentElement?.parentElement?.parentElement || img.parentElement;
 
@@ -201,38 +345,77 @@ async function scrapeCraftyArtTemplates() {
         if (!title) continue;
 
         const hasVideoUi = Boolean(
-          card?.querySelector("video, [aria-label*='play' i], [aria-label*='video' i], [class*='play' i], [class*='video' i]") ||
+          card?.querySelector("video, [aria-label*='play' i], [aria-label*='video' i], [aria-label*='mute' i], [class*='play' i], [class*='video' i]") ||
           /\bvideo\b/i.test(title)
         );
-
-        // Attempt to read numeric template ID from card attributes or links if available
-        const cardHtml = card?.outerHTML || "";
-        const idMatch = cardHtml.match(/(?:template[_-]?id|#)(\d{6,10})/i);
-
-        results.push({
-          rawId: idMatch ? idMatch[1] : null,
-          title,
-          thumb: src,
-          format: hasVideoUi ? "video" : "card"
-        });
+        const syncIdx = card?.getAttribute("data-sync-idx");
+        results.push({ syncIdx, title, thumb: src, hasVideoUi });
       }
       return results;
     });
 
-    console.log(`Extracted ${items.length} unique cards from ${SOURCE_URL}`);
-    return items;
+    console.log(`Extracted ${baseItems.length} unique cards from ${SOURCE_URL}`);
+
+    // Open preview modal to capture REAL numeric CraftyArt ID + REAL MP4 videoUrl + gallery
+    // Skip modal click only if we already cached realId AND (not video OR already cached videoUrl) and !FORCE_FULL
+    let enriched = 0;
+    let videoFound = 0;
+    let idFound = 0;
+    for (const item of baseItems) {
+      const key = normalizeThumbKey(item.thumb);
+      const cached = existingByThumb.get(key);
+      const needsId = !cached || !isRealNumericId(cached.id);
+      const needsVideo = item.hasVideoUi && (!cached || !cached.videoUrl);
+      const shouldOpen = FORCE_FULL || needsId || needsVideo;
+
+      if (!shouldOpen && cached) {
+        item.realId = cached.id;
+        item.videoUrl = cached.videoUrl || null;
+        item.gallery = cached.gallery || null;
+        if (item.videoUrl) videoFound++;
+        if (isRealNumericId(item.realId)) idFound++;
+        continue;
+      }
+
+      if (item.syncIdx === null || item.syncIdx === undefined) continue;
+
+      try {
+        const clicked = await page.evaluate((sIdx) => {
+          const card = document.querySelector(`[data-sync-idx="${sIdx}"]`);
+          if (!card) return false;
+          card.scrollIntoView({ block: "center", behavior: "instant" });
+          const btn =
+            card.querySelector('button[title="Preview design"]') ||
+            card.querySelector('button[aria-label*="preview" i]') ||
+            card.querySelector("img");
+          if (!btn) return false;
+          btn.click();
+          return true;
+        }, item.syncIdx);
+
+        if (clicked) {
+          const details = await extractModalDetails(page, normalizeText(item.title));
+          if (details) {
+            item.realId = details.realId || (cached && isRealNumericId(cached.id) ? cached.id : null);
+            item.videoUrl = details.videoUrl || (cached?.videoUrl || null);
+            item.gallery = details.gallery?.length ? details.gallery : (cached?.gallery || null);
+            enriched++;
+            if (item.videoUrl) videoFound++;
+            if (isRealNumericId(item.realId)) idFound++;
+          }
+          await closeAnyModal(page);
+        }
+      } catch (err) {
+        console.warn(`  [skip modal] ${item.title}: ${err.message}`);
+        await closeAnyModal(page);
+      }
+    }
+
+    console.log(`Modal sync complete: opened ${enriched} modal(s) | real IDs: ${idFound}/${baseItems.length} | MP4 videos: ${videoFound}`);
+    return { items: baseItems, expectedTotal };
   } finally {
     await browser.close();
   }
-}
-
-function nextSequentialId(existingTemplates) {
-  let maxNum = 0;
-  for (const t of existingTemplates) {
-    const m = String(t.id || "").match(/^jh-(\d+)$/);
-    if (m) maxNum = Math.max(maxNum, Number(m[1]));
-  }
-  return () => `jh-${String(++maxNum).padStart(3, "0")}`;
 }
 
 async function main() {
@@ -242,84 +425,106 @@ async function main() {
   }
 
   const { raw, startIdx, endIdx, templates: existing } = loadExistingData();
-  const scraped = await scrapeCraftyArtTemplates();
+  const existingByThumb = new Map();
+  const existingByTitle = new Map();
+  for (const t of existing) {
+    existingByThumb.set(normalizeThumbKey(t.thumb), t);
+    existingByTitle.set(normalizeText(t.title), t);
+  }
 
-  // Safety guard: never touch data.js if page failed to render properly
-  if (scraped.length < 10) {
+  const { items: scraped, expectedTotal } = await scrapeCraftyArtTemplates(existingByThumb);
+
+  // Safety guard: never modify data if page failed to render properly
+  if (scraped.length < 20) {
     console.warn(`Safety guard triggered: only ${scraped.length} cards found. Leaving data.js untouched.`);
     process.exit(0);
   }
+  if (expectedTotal && scraped.length < expectedTotal - 3) {
+    console.warn(`Partial scrape guard: scraped ${scraped.length} vs expected ${expectedTotal}. Will add/enrich without deleting.`);
+  }
 
-  const existingThumbKeys = new Set(existing.map((t) => normalizeThumbKey(t.thumb)));
-  const existingTitles = new Set(existing.map((t) => normalizeText(t.title)));
-  const existingIds = new Set(existing.map((t) => String(t.id)));
-  const makeId = nextSequentialId(existing);
+  const allowDeletions = !expectedTotal || scraped.length >= expectedTotal - 1;
 
-  const newlyAdded = [];
+  // Build exact live mirror preserving curated tags/featured flags & order (CraftyArt top order!)
+  const usedIds = new Set();
+  const merged = [];
+  let addedCount = 0;
+  let updatedCount = 0;
+
   for (const item of scraped) {
     const tKey = normalizeThumbKey(item.thumb);
     const cleanedTitle = cleanTitle(item.title);
     const nTitle = normalizeText(cleanedTitle);
-    if (!cleanedTitle || existingThumbKeys.has(tKey) || existingTitles.has(nTitle)) continue;
+    const prev = existingByThumb.get(tKey) || existingByTitle.get(nTitle);
 
-    let id = item.rawId && !existingIds.has(item.rawId) ? item.rawId : makeId();
-    while (existingIds.has(id)) id = makeId();
+    let id = item.realId || (prev && isRealNumericId(prev.id) ? prev.id : prev?.id || `tpl-${merged.length + 1}`);
+    if (usedIds.has(String(id))) {
+      id = `${id}-${merged.length + 1}`;
+    }
+    usedIds.add(String(id));
 
-    const category = detectCategory(cleanedTitle);
-    const format = item.format === "video" || /\bvideo\b/i.test(cleanedTitle) ? "video" : "card";
+    const category = prev?.category || detectCategory(cleanedTitle);
+    const videoUrl = item.videoUrl || prev?.videoUrl || undefined;
+    const format = videoUrl || item.hasVideoUi || /\bvideo\b/i.test(cleanedTitle) ? "video" : "card";
+    const gallery = item.gallery?.length > 1 ? item.gallery : (prev?.gallery?.length > 1 ? prev.gallery : undefined);
+    const tags = prev?.tags?.length ? prev.tags : detectTags(cleanedTitle, category, format);
+    const featured = prev ? Boolean(prev.featured) : true;
 
-    const newTpl = {
-      id,
+    const obj = {
+      id: String(id),
       title: cleanedTitle,
       thumb: item.thumb,
+      ...(videoUrl ? { videoUrl } : {}),
+      ...(gallery ? { gallery } : {}),
       category,
       format,
-      featured: true, // show newly added CraftyArt designs right at the top!
-      tags: detectTags(cleanedTitle, category, format)
+      featured,
+      tags
     };
 
-    newlyAdded.push(newTpl);
-    existingThumbKeys.add(tKey);
-    existingTitles.add(nTitle);
-    existingIds.add(id);
+    if (!prev) {
+      addedCount++;
+      console.log(`  + NEW [#${obj.id} | ${format}${videoUrl ? " | MP4" : ""}] ${obj.title}`);
+    } else if (
+      String(prev.id) !== String(obj.id) ||
+      (prev.videoUrl || "") !== (obj.videoUrl || "") ||
+      (prev.gallery?.length || 0) !== (obj.gallery?.length || 0)
+    ) {
+      updatedCount++;
+    }
+
+    merged.push(obj);
   }
 
-  if (newlyAdded.length === 0) {
-    console.log(`No new designs found. Portfolio already up to date (${existing.length} templates).`);
+  // If scrape was partial, preserve any un-seen existing templates
+  if (!allowDeletions) {
+    const seenThumbs = new Set(merged.map((m) => normalizeThumbKey(m.thumb)));
+    for (const prev of existing) {
+      if (!seenThumbs.has(normalizeThumbKey(prev.thumb))) merged.push(prev);
+    }
+  }
+
+  const removedCount = allowDeletions ? Math.max(0, existing.length + addedCount - merged.length) : 0;
+
+  if (addedCount === 0 && updatedCount === 0 && removedCount === 0) {
+    console.log(`Portfolio already 100% in sync (${merged.length} templates).`);
     return;
   }
 
-  console.log(`Found ${newlyAdded.length} new design(s):`);
-  newlyAdded.forEach((d) => console.log(`  + [${d.category} | ${d.format}] ${d.title}`));
+  console.log(`Sync diff: +${addedCount} added | ~${updatedCount} enriched (real ID/video) | -${removedCount} removed | total ${existing.length} -> ${merged.length}`);
 
   if (DRY_RUN) {
     console.log("Dry run complete — no files were modified.");
     return;
   }
 
-  // Place brand-new designs at the front so visitors see latest work first
-  const merged = [...newlyAdded, ...existing];
-  writeTemplatesIntoData(raw, startIdx, endIdx, merged);
-  // Keep secondary brand portfolio data files automatically in sync with identical templates!
+  writeTemplatesToFile(DATA_PATH, merged);
   for (const secPath of SECONDARY_DATA_PATHS) {
-    if (fs.existsSync(secPath)) {
-      const secRaw = fs.readFileSync(secPath, "utf8");
-      const sIdx = secRaw.indexOf(START_MARKER);
-      const eIdx = secRaw.indexOf(END_MARKER);
-      if (sIdx !== -1 && eIdx > sIdx) {
-        const formatted = JSON.stringify(merged, null, 2)
-          .split("\n")
-          .map((line) => `  ${line}`)
-          .join("\n");
-        const replacement = `${START_MARKER}\n  templates: ${formatted.trimStart()}\n  `;
-        fs.writeFileSync(secPath, secRaw.slice(0, sIdx) + replacement + secRaw.slice(eIdx), "utf8");
-        console.log(`Synced templates to ${path.relative(ROOT, secPath)}`);
-      }
+    if (fs.existsSync(secPath) && writeTemplatesToFile(secPath, merged)) {
+      console.log(`Synced exact mirror to ${path.relative(ROOT, secPath)}`);
     }
   }
   rebuildStandaloneHtml();
-
-  console.log(`Updated data.js: ${existing.length} -> ${merged.length} templates.`);
 }
 
 main().catch((err) => {
