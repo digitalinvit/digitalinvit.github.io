@@ -131,6 +131,18 @@ function writeTemplatesToFile(filePath, templates) {
   return true;
 }
 
+function bumpHtmlCacheBusters() {
+  const stamp = String(Math.floor(Date.now() / 1000));
+  for (const rel of ["index.html", path.join("krishnadigitalinvitation", "index.html")]) {
+    const hp = path.join(ROOT, rel);
+    if (!fs.existsSync(hp)) continue;
+    const raw = fs.readFileSync(hp, "utf8");
+    const updated = raw.replace(/(data\.js\?v=)[^"]+/g, `$1${stamp}`);
+    if (updated !== raw) fs.writeFileSync(hp, updated, "utf8");
+  }
+  console.log(`Bumped data.js cache-buster to v=${stamp}`);
+}
+
 function rebuildStandaloneHtml() {
   const html = fs.readFileSync(INDEX_PATH, "utf8");
   const css = fs.readFileSync(CSS_PATH, "utf8");
@@ -512,6 +524,7 @@ async function main() {
       console.log(`Synced exact mirror to ${path.relative(ROOT, secPath)}`);
     }
   }
+  bumpHtmlCacheBusters();
   rebuildStandaloneHtml();
 }
 

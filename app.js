@@ -210,10 +210,6 @@
         })
       ];
 
-      if (tpl.videoUrl && idx === 0) {
-        mediaChildren.push(el("span", { className: "tpl-badge sample", text: "Playable" }));
-      }
-
       mediaChildren.push(
         el("div", { className: "tpl-hover-overlay" }, [
           el("span", { className: "tpl-preview-pill", text: tpl.videoUrl ? "Watch & Order" : "Preview Design" })
@@ -322,13 +318,16 @@
         autoplay: true,
         muted: true,
         loop: true,
-        preload: "auto"
+        preload: "metadata"
       });
       video.addEventListener("error", () => {
         const img = el("img", { src: tpl.thumb, alt: tpl.title });
         video.replaceWith(img);
       });
+      video.muted = true;
+      video.playsInline = true;
       modalStage.appendChild(video);
+      video.play().catch(() => {});
     } else {
       const img = el("img", { src: activeUrl || tpl.thumb, alt: tpl.title });
       img.addEventListener("error", () => img.replaceWith(makeFallback(tpl.title)));
